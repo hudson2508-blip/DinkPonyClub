@@ -1,0 +1,36 @@
+<h2 class="text-2xl font-bold"><%= t('pony_express.poll_title') %></h2>
+<p class="mt-2 text-gray-600"><%= t('pony_express.responding_as', name: current_player.full_name) %></p>
+<% if @pony_response.persisted? %>
+  <p class="mt-2 font-semibold text-dpc-green" role="status"><%= t('pony_express.recorded') %></p>
+<% end %>
+<%= form_with model: @pony_response, url: pony_express_response_path, method: :patch, class: 'mt-6 flex flex-col gap-6' do |form| %>
+  <fieldset>
+    <legend class="mb-3 font-bold"><%= t('pony_express.interest_question') %></legend>
+    <div class="flex flex-wrap gap-3">
+      <% PonyExpressResponse::INTERESTS.each do |interest| %>
+        <label class="flex cursor-pointer items-center gap-2 rounded-lg border border-gray-300 px-4 py-3 has-checked:border-dpc-green has-checked:bg-dpc-green has-checked:text-white">
+          <%= form.radio_button :interest, interest, required: true %>
+          <%= t("pony_express.interests.#{interest}") %>
+        </label>
+      <% end %>
+    </div>
+  </fieldset>
+  <fieldset>
+    <legend class="font-bold"><%= t('pony_express.dates_question') %></legend>
+    <p class="mb-3 mt-1 text-sm text-gray-500"><%= t('pony_express.dates_help') %></p>
+    <div class="grid gap-3 sm:grid-cols-3">
+      <% PonyExpressResponse::DATES.each do |key, date| %>
+        <label class="flex cursor-pointer items-center gap-3 rounded-lg border border-gray-300 p-4 has-checked:border-dpc-green has-checked:bg-green-50">
+          <%= form.check_box key, class: 'h-5 w-5 accent-green-800' %>
+          <span><strong class="block"><%= date.strftime('%A') %></strong><%= date.strftime('%B %-d, %Y') %></span>
+        </label>
+      <% end %>
+    </div>
+  </fieldset>
+  <div>
+    <%= form.label :start_preference, t('pony_express.start_question'), class: 'mb-2 block font-bold' %>
+    <%= form.select :start_preference, PonyExpressResponse::START_PREFERENCES.map { |value| [t("pony_express.starts.#{value}"), value] }, {}, class: 'w-full rounded-lg border border-gray-300 bg-white p-3 sm:w-auto' %>
+  </div>
+  <p class="text-sm text-gray-500"><%= t('pony_express.privacy') %></p>
+  <div><%= form.submit t('pony_express.save'), class: 'btn btn-primary cursor-pointer' %></div>
+<% end %>

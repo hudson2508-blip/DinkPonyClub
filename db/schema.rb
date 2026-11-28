@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_11_06_120000) do
+ActiveRecord::Schema[8.1].define(version: 2026_11_28_120000) do
   create_table "active_storage_attachments", force: :cascade do |t|
     t.string "name", null: false
     t.string "record_type", null: false
@@ -183,6 +183,18 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_06_120000) do
     t.index ["school_id"], name: "index_players_on_school_id"
   end
 
+  create_table "pony_express_responses", force: :cascade do |t|
+    t.integer "player_id", null: false
+    t.string "interest", null: false
+    t.boolean "december26", default: false, null: false
+    t.boolean "january1", default: false, null: false
+    t.boolean "january2", default: false, null: false
+    t.string "start_preference", default: "either", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["player_id"], name: "index_pony_express_responses_on_player_id", unique: true
+  end
+
   create_table "roster_spots", force: :cascade do |t|
     t.integer "season_id", null: false
     t.integer "team_id", null: false
@@ -259,6 +271,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_06_120000) do
   add_foreign_key "matches", "teams", column: "away_team_id"
   add_foreign_key "matches", "teams", column: "home_team_id"
   add_foreign_key "players", "schools"
+  add_foreign_key "pony_express_responses", "players"
   add_foreign_key "roster_spots", "players"
   add_foreign_key "roster_spots", "seasons"
   add_foreign_key "roster_spots", "teams"

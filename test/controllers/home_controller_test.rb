@@ -51,12 +51,13 @@ class HomeControllerTest < ActionDispatch::IntegrationTest
     assert_select "##{dom_id(match_nights(:fall_upcoming))}", count: 0
   end
 
-  test 'signed in during Fall 2026 shows the lineups banner' do
+  test 'signed in sees Pony Express instead of the old lineups banner' do
     sign_in_as(players(:ada))
 
     get root_path
 
-    assert_select 'img[alt=?]', I18n.t('home.index.banner_alt')
+    assert_select 'img[alt=?]', I18n.t('pony_express.image_alt')
+    assert_select 'img[alt=?]', I18n.t('home.index.banner_alt'), count: 0
   end
 
   test 'signed in during another season hides the lineups banner' do
