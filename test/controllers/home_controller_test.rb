@@ -12,25 +12,23 @@ class HomeControllerTest < ActionDispatch::IntegrationTest
     assert_select 'table', count: 0
   end
 
-  test 'shows the up-next night card with personal availability at the top' do
+  test 'keeps match cards and availability off the homepage' do
     sign_in_as(players(:ada))
 
     get root_path
 
     assert_response :success
-    assert_select "##{dom_id(match_nights(:fall_upcoming))}", text: /Up next/i
-    assert_select "##{dom_id(match_nights(:fall_upcoming), :my_availability)}"
-    assert_select "##{dom_id(match_nights(:fall_week_one))}", count: 0
+    assert_select '[id^=match_night_]', count: 0
+    assert_select '#pony-express-poll'
   end
 
-  test 'shows the current season standings below the card' do
+  test 'keeps standings off the homepage' do
     sign_in_as(players(:ada))
 
     get root_path
 
-    assert_select "tr##{dom_id(teams(:alpha), :standings)}"
-    assert_operator response.body.index(dom_id(match_nights(:fall_upcoming))),
-                    :<, response.body.index(dom_id(teams(:alpha), :standings))
+    assert_select 'tr[id^=standings_team_]', count: 0
+    assert_select 'a[href=?]', season_standings_path(seasons(:fall))
   end
 
   test 'shows no card when nothing is coming up' do
@@ -39,7 +37,7 @@ class HomeControllerTest < ActionDispatch::IntegrationTest
     travel_to(MatchNight.maximum(:played_on) + 1.day) { get root_path }
 
     assert_select '[id^=match_night_]', count: 0
-    assert_select "tr##{dom_id(teams(:alpha), :standings)}"
+    assert_select "tr##{dom_id(teams(:alpha), :standings)}", count: 0
   end
 
   test 'skips a canceled night when picking what is up next' do

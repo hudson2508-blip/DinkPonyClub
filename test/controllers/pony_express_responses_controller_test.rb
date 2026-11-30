@@ -12,16 +12,16 @@ class PonyExpressResponsesControllerTest < ActionDispatch::IntegrationTest
   test 'binds response to signed in player and supports updates' do
     sign_in(players(:ada))
     patch pony_express_response_path, params: {
-      pony_express_response: { interest: 'yes', december26: '1', january1: '1', player_id: players(:grace).id }
+      pony_express_response: { interest: 'yes', january2: '1', january1: '1', player_id: players(:grace).id }
     }
 
     assert_equal players(:ada), PonyExpressResponse.sole.player
-    assert PonyExpressResponse.sole.december26
+    assert PonyExpressResponse.sole.january2
     assert PonyExpressResponse.sole.january1
-    patch pony_express_response_path, params: { pony_express_response: { interest: 'maybe', december26: '0' } }
+    patch pony_express_response_path, params: { pony_express_response: { interest: 'maybe', january2: '0' } }
 
     assert_equal 1, PonyExpressResponse.count
-    assert_not PonyExpressResponse.sole.december26
+    assert_not PonyExpressResponse.sole.january2
   end
 
   test 'rejects invalid update and preserves saved answer' do
@@ -43,6 +43,8 @@ class PonyExpressResponsesControllerTest < ActionDispatch::IntegrationTest
     assert_select '#pony_express_response_interest_maybe[checked]'
     assert_select '#pony_express_response_january2[checked]'
     assert_select '#poll-results-heading', count: 0
+    assert_select '#pony_express_response_december26', count: 0
+    assert_select '#pony_express_response_start_preference', count: 0
   end
 
   test 'admin sees date totals and individual responses' do

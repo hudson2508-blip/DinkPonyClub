@@ -18,7 +18,7 @@
   <fieldset>
     <legend class="font-bold"><%= t('pony_express.dates_question') %></legend>
     <p class="mb-3 mt-1 text-sm text-gray-500"><%= t('pony_express.dates_help') %></p>
-    <div class="grid gap-3 sm:grid-cols-3">
+    <div class="grid gap-3 sm:grid-cols-2">
       <% PonyExpressResponse::DATES.each do |key, date| %>
         <label class="flex cursor-pointer items-center gap-3 rounded-lg border border-gray-300 p-4 has-checked:border-dpc-green has-checked:bg-green-50">
           <%= form.check_box key, class: 'h-5 w-5 accent-green-800' %>
@@ -27,10 +27,6 @@
       <% end %>
     </div>
   </fieldset>
-  <div>
-    <%= form.label :start_preference, t('pony_express.start_question'), class: 'mb-2 block font-bold' %>
-    <%= form.select :start_preference, PonyExpressResponse::START_PREFERENCES.map { |value| [t("pony_express.starts.#{value}"), value] }, {}, class: 'w-full rounded-lg border border-gray-300 bg-white p-3 sm:w-auto' %>
-  </div>
   <p class="text-sm text-gray-500"><%= t('pony_express.privacy') %></p>
   <div><%= form.submit t('pony_express.save'), class: 'btn btn-primary cursor-pointer' %></div>
 <% end %>

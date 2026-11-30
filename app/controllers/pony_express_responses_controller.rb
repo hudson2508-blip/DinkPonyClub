@@ -15,6 +15,6 @@ class PonyExpressResponsesController < ApplicationController
   private
 
   def response_params
-    params.expect(pony_express_response: %i[interest december26 january1 january2 start_preference])
+    params.expect(pony_express_response: %i[interest january1 january2])
   end
 end

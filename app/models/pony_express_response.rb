@@ -2,7 +2,6 @@
 
 class PonyExpressResponse < ApplicationRecord
   DATES = {
-    december26: Date.new(2026, 12, 26),
     january1: Date.new(2027, 1, 1),
     january2: Date.new(2027, 1, 2)
   }.freeze
@@ -23,6 +22,7 @@ class PonyExpressResponse < ApplicationRecord
   def clear_unavailable_dates
     return unless interest == 'no'
 
+    self.december26 = false
     DATES.each_key { |key| self[key] = false }
     self.start_preference = 'either'
   end
