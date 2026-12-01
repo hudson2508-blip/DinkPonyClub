@@ -1,0 +1,26 @@
+<section class="mb-8 rounded-lg border border-gray-200 bg-white p-6" aria-labelledby="poll-results-heading">
+  <h2 id="poll-results-heading" class="text-xl font-bold"><%= t('pony_express.admin_title') %></h2>
+  <p class="mt-2 text-gray-600"><%= t('pony_express.response_count', count: @pony_responses.size) %></p>
+  <div class="my-4 grid gap-3 sm:grid-cols-2">
+    <% PonyExpressResponse::DATES.each do |key, date| %>
+      <div class="rounded-lg bg-gray-50 p-4">
+        <strong><%= date.strftime('%b %-d, %Y') %></strong>
+        <p><%= t('pony_express.date_count', yes: @pony_responses.count { |r| r.interest == 'yes' && r.public_send(key) }, maybe: @pony_responses.count { |r| r.interest == 'maybe' && r.public_send(key) }) %></p>
+      </div>
+    <% end %>
+  </div>
+  <div class="overflow-x-auto">
+    <table class="w-full text-left text-sm">
+      <thead><tr class="border-b"><% t('pony_express.columns').each do |label| %><th class="p-3"><%= label %></th><% end %></tr></thead>
+      <tbody>
+        <% @pony_responses.each do |response| %>
+          <tr class="border-b border-gray-100">
+            <td class="p-3"><%= response.player.full_name %></td>
+            <td class="p-3"><%= t("pony_express.interests.#{response.interest}") %></td>
+            <td class="p-3"><%= PonyExpressResponse::DATES.filter_map { |key, date| date.strftime('%b %-d') if response.public_send(key) }.join(', ').presence || t('pony_express.no_dates') %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+</section>

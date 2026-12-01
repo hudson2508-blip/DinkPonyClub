@@ -1,0 +1,36 @@
+en:
+  pony_express_responses:
+    update:
+      saved: "Your Pony Express response is saved. You can update it anytime."
+      invalid: "Please choose whether you want to play."
+  pony_express:
+    eyebrow: "Dink Pony Club / Next stop: the court"
+    subtitle: "A little tournament. A lot of good pickleball."
+    intro: "Saddle up for the Pony Express mini-tournament. Before we set the date, tell us if you want to play and which afternoons work for you."
+    format_title: "Four teams. Two rounds. Everyone plays."
+    format_teams: "Captains will draft the available players into four competitive teams for the Pony Express tournament, with as many doubles lines as we have players to fill them. We'll start with the semifinals, then move into a final round featuring both the championship match and a third-place match, so everyone plays the same number of games."
+    format_scoring: "We'll use our regular-season rules and scoring: each line plays three doubles games to 11, win by two. Each game win earns one point. Every line counts equally, and total points across all lines determine the match winner."
+    time: "Play will start between 1 and 3 PM Central"
+    tentative: "Date and exact start time to be confirmed."
+    image_alt: "A galloping pony carrying a pickleball paddle, in vintage Pony Express style"
+    poll_title: "Are you riding with us?"
+    sign_in_prompt: "Sign in to vote for January 1 or January 2. Your response is linked to your league account."
+    sign_in: "Sign in to respond"
+    responding_as: "Your response: %{name}"
+    recorded: "Response saved. Make changes below whenever your plans change."
+    interest_question: "Would you like to play?"
+    interests:
+      'yes': "Yes, I'm in"
+      maybe: "Maybe"
+      'no': "Can't make it"
+    dates_question: "Which dates work for you?"
+    dates_help: "Select all that work. Leave them blank if none work yet. Choosing Can't make it clears your dates."
+    privacy: "Only you can edit your response. League administrators can see responses to plan the event. This is an interest poll, not a confirmed registration."
+    save: "Save my response"
+    admin_title: "Pony Express / Organizer results"
+    response_count:
+      one: "1 player has responded."
+      other: "%{count} players have responded."
+    date_count: "%{yes} yes / %{maybe} maybe"
+    no_dates: "No dates selected"
+    columns: ["Player", "Interest", "Available dates"]

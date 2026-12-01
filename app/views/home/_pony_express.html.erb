@@ -1,0 +1,28 @@
+<section class="mb-8 overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm" aria-labelledby="pony-heading">
+  <div class="grid items-center bg-dpc-cream lg:grid-cols-2">
+    <div class="p-6 sm:p-10">
+      <p class="text-xs font-bold uppercase tracking-widest text-dpc-green"><%= t('pony_express.eyebrow') %></p>
+      <h1 id="pony-heading" class="mt-3 font-serif text-5xl font-bold text-dpc-navy sm:text-6xl">Pony Express</h1>
+      <p class="mt-3 text-xl font-semibold"><%= t('pony_express.subtitle') %></p>
+      <p class="mt-4 max-w-lg leading-relaxed text-gray-600"><%= t('pony_express.intro') %></p>
+      <p class="mt-5 font-semibold text-dpc-green"><%= t('pony_express.time') %></p>
+      <p class="mt-2 text-sm text-gray-500"><%= t('pony_express.tentative') %></p>
+    </div>
+    <%= image_tag 'pony-express.webp', alt: t('pony_express.image_alt'), class: 'h-auto w-full', width: 1536, height: 1024, fetchpriority: 'high' %>
+  </div>
+  <div class="border-t border-gray-200 p-6 sm:p-10">
+    <h2 class="text-xl font-bold text-dpc-navy"><%= t('pony_express.format_title') %></h2>
+    <p class="mt-3 leading-relaxed text-gray-600"><%= t('pony_express.format_teams') %></p>
+    <p class="mt-3 leading-relaxed text-gray-600"><%= t('pony_express.format_scoring') %></p>
+  </div>
+  <div id="pony-express-poll" class="border-t border-gray-200 p-6 sm:p-10">
+    <% if signed_in? %>
+      <%= render 'pony_express_poll' %>
+    <% else %>
+      <h2 class="text-xl font-bold"><%= t('pony_express.poll_title') %></h2>
+      <p class="mt-2 text-gray-600"><%= t('pony_express.sign_in_prompt') %></p>
+      <%= link_to t('pony_express.sign_in'), sign_in_path, class: 'btn btn-primary mt-4' %>
+    <% end %>
+  </div>
+</section>
+<%= render 'pony_express_results' if admin? %>
