@@ -20,9 +20,11 @@ class TeamLogosControllerTest < ActionDispatch::IntegrationTest
     assert_not_equal original_blob_id, @team.reload.logo.blob_id
 
     follow_redirect!
+
     assert_select 'img[src^=?]', team_logo_path(@team)
 
     get team_logo_path(@team)
+
     assert_equal 'image/webp', response.media_type
   end
 
@@ -31,6 +33,7 @@ class TeamLogosControllerTest < ActionDispatch::IntegrationTest
     @team = teams(:bravo)
 
     get season_team_path(@season, @team)
+
     assert_select 'summary', text: 'Edit team logo', count: 0
 
     patch_logo(valid_logo)
